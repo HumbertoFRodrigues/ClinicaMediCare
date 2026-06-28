@@ -1,0 +1,300 @@
+================================================================================
+        SISTEMA DE GESTAO DE CLINICA MEDICA — RELATORIO DO PROJETO
+                       Programacao Orientada a Objetos
+================================================================================
+
+Disciplina : Programacao Orientada a Objetos
+Data       : 15 de Junho de 2026
+
+================================================================================
+  O QUE E ESTE PROJETO?
+================================================================================
+
+Este sistema foi feito para gerir uma clinica medica. O utilizador consegue
+registar pacientes e medicos, marcar consultas, cancelar, reagendar, e no
+final da consulta o medico regista o diagnostico e a receita. Tudo fica
+guardado numa base de dados SQLite que fica na pasta do utilizador.
+
+A interface e grafica, feita com Java Swing. Ha tambem uma versao de consola
+(texto) para quem preferir. O sistema tem login com tres tipos de contas, e
+cada conta so ve e faz o que lhe compete.
+
+================================================================================
+  COMO ABRIR O PROJETO (PASSO A PASSO)
+================================================================================
+
+--- SE RECEBESTE UM FICHEIRO ZIP ---
+
+  1. Clica com o botao direito no ficheiro .zip
+  2. Escolhe "Extrair tudo..." (Windows) ou usa WinRAR / 7-Zip
+  3. Escolhe uma pasta de destino e clica em "Extrair"
+  4. Dentro da pasta extraida vais ver:
+       - src/              (codigo fonte Java)
+       - target/           (JAR pronto a usar)
+       - ClinicaMediCare/  (executavel .exe para Windows)
+       - pom.xml           (configuracao do projeto Maven)
+       - run-gui.bat       (para abrir no Windows)
+       - run-linux.sh      (para abrir no Linux)
+       - run-macos.command (para abrir no macOS)
+       - RELATORIO.txt     (este ficheiro)
+
+--- COMO EXECUTAR DEPOIS DE EXTRAIR ---
+
+  WINDOWS (mais simples):
+    Opcao A: Abrir a pasta "ClinicaMediCare" e dar duplo clique em
+             "ClinicaMediCare.exe" — nao precisa de Java instalado.
+
+    Opcao B: Dar duplo clique em "run-gui.bat" — precisa de Java instalado.
+
+    Opcao C: Abrir o cmd/PowerShell e escrever:
+             java -jar target\ClinicaMediCare.jar
+
+  LINUX:
+    1. Abrir o terminal na pasta do projeto
+    2. Dar permissao de execucao (so uma vez):
+         chmod +x run-linux.sh
+    3. Executar:
+         ./run-linux.sh
+    (precisa de Java instalado: sudo apt install default-jdk)
+
+  MACOS:
+    Opcao A: Duplo clique em "run-macos.command" no Finder
+    Opcao B: Terminal:  chmod +x run-macos.command && ./run-macos.command
+    (precisa de Java instalado: brew install openjdk)
+
+================================================================================
+  COMO RECOMPILAR O PROJETO (SE QUISERES MUDAR O CODIGO)
+================================================================================
+
+Para recompilar precisas de ter instalado:
+  - Java JDK 11 ou superior    (https://adoptium.net)
+  - Apache Maven 3.x           (https://maven.apache.org/download.cgi)
+
+Depois de instalados, abre o terminal/cmd na pasta raiz do projeto
+(onde esta o ficheiro pom.xml) e escreve:
+
+    mvn clean package
+
+O que isto faz:
+  1. "clean"   — apaga tudo o que foi compilado antes (pasta target/)
+  2. "package" — compila o codigo, baixa as dependencias (SQLite JDBC)
+                 e empacota tudo num unico JAR em:
+                   target/ClinicaMediCare.jar
+
+Se der erro de "JAVA_HOME nao definido", defines assim:
+
+  Windows (PowerShell):
+    $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21..."
+    C:\Programas\Apache\Maven\...\bin\mvn.cmd clean package
+
+  Linux/macOS:
+    export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+    mvn clean package
+
+Quanto tempo demora:
+  - Primeira vez: 2 a 5 minutos (tem de baixar as dependencias da internet)
+  - Vezes seguintes: 5 a 30 segundos (ja estao em cache)
+
+Depois de compilar, para criar o .exe novamente (so no Windows com JDK 14+):
+    jpackage --type app-image --input target --main-jar ClinicaMediCare.jar
+             --name "ClinicaMediCare" --dest .
+
+================================================================================
+  COMO CRIAR O FICHEIRO ZIP PARA ENTREGAR
+================================================================================
+
+  WINDOWS 11:
+    1. Clica com o botao direito na pasta "Projecto Java"
+    2. Escolhe "Comprimir para ficheiro ZIP"
+    3. Da o nome que quiseres (ex: ClinicaMediCare_Entrega.zip)
+
+  WINDOWS 10 (sem WinRAR):
+    1. Seleciona a pasta
+    2. Clica direito → "Enviar para" → "Pasta comprimida (zip)"
+
+  COM WINRAR / 7-ZIP:
+    1. Clica direito na pasta → "Adicionar ao arquivo..."
+    2. Escolhe formato ZIP e confirma
+
+  O QUE INCLUIR NO ZIP:
+    Sim, inclui: src/, pom.xml, target/, ClinicaMediCare/, run-gui.bat,
+                 run-linux.sh, run-macos.command, RELATORIO.txt
+    Podes excluir: .git/ (se existir), pastas temporarias
+
+================================================================================
+  PARA QUE SERVE CADA FICHEIRO DO PROJETO
+================================================================================
+
+  src/clinic/Main.java
+    → Ponto de entrada para a versao de consola (texto)
+
+  src/clinic/model/Pessoa.java
+    → Classe base abstracta. Patient e Doctor herdam dela.
+
+  src/clinic/model/Patient.java
+    → Representa um paciente. Herda de Pessoa e acrescenta
+      idade, sexo e endereco.
+
+  src/clinic/model/Doctor.java
+    → Representa um medico. Herda de Pessoa e acrescenta
+      especialidade e horario.
+
+  src/clinic/model/Appointment.java
+    → Representa uma consulta. Liga um paciente a um medico,
+      com data/hora e estado (marcada, concluida, cancelada).
+
+  src/clinic/model/User.java
+    → Conta de utilizador para o login (username + senha + perfil).
+
+  src/clinic/model/Role.java
+    → Enum com os 3 tipos de perfil: ADMIN, RECEPTIONIST, DOCTOR.
+
+  src/clinic/model/AppointmentStatus.java
+    → Enum com os 3 estados de consulta: SCHEDULED, COMPLETED, CANCELLED.
+
+  src/clinic/service/AuthService.java
+    → Trata do login. Guarda e carrega utilizadores num ficheiro users.dat.
+
+  src/clinic/service/DatabaseService.java
+    → Faz todas as operacoes com a base de dados SQLite
+      (criar tabelas, inserir, atualizar, apagar, listar).
+
+  src/clinic/service/ClinicService.java
+    → Alternativa ao DatabaseService. Guarda dados em ficheiros .dat
+      usando serializacao Java (nao usa base de dados).
+
+  src/clinic/ui/GuiApp.java
+    → Ponto de entrada da interface grafica. Cria a janela principal.
+
+  src/clinic/ui/LoginPanel.java
+    → Ecra de login com campos de utilizador e senha.
+
+  src/clinic/ui/DashboardPanel.java
+    → Painel principal depois do login. Tem 4 abas:
+      Pacientes, Medicos, Consultas, Historico.
+
+  src/clinic/ui/ConsoleUI.java
+    → Interface de texto para quem nao usa a GUI.
+
+  pom.xml
+    → Ficheiro de configuracao do Maven. Define a versao de Java,
+      as dependencias (SQLite JDBC) e como gerar o JAR final.
+
+  target/ClinicaMediCare.jar
+    → JAR unico com tudo incluido (codigo + SQLite). Precisa de Java.
+
+  ClinicaMediCare/ClinicaMediCare.exe
+    → Executavel Windows com Java embutido. Nao precisa de Java instalado.
+
+================================================================================
+  CONCEITOS DE POO USADOS NO PROJETO
+================================================================================
+
+  HERANCA
+    Criei uma classe base chamada Pessoa com os campos que tanto Patient
+    como Doctor partilham: id, nome e telefone. Depois as duas classes
+    extendem Pessoa e cada uma acrescenta o que e so seu.
+
+    Isso evita escrever o mesmo codigo duas vezes e se precisar mudar
+    algo em comun (como o nome ou o telefone), mudo so numa classe.
+
+        Pessoa  <-- base
+          |-- Patient  (acrescenta: idade, sexo, endereco)
+          |-- Doctor   (acrescenta: especialidade, horario)
+
+  ENCAPSULAMENTO
+    Todos os atributos das classes sao private ou protected. Nao se pode
+    aceder diretamente a eles de fora. Tem de se usar os getters e setters.
+
+    Exemplo:
+      patient.name = "Joao"      -- ERRADO, nao compila
+      patient.setName("Joao")    -- CORRETO, usa o setter
+
+  POLIMORFISMO
+    O metodo descricao() existe em Pessoa mas e abstract, ou seja, cada
+    subclasse tem a sua propria versao. O Patient mostra os dados do
+    paciente e o Doctor mostra os dados do medico.
+
+  ABSTRACAO
+    A classe Pessoa e abstract. Isso significa que nao se pode criar um
+    objeto Pessoa diretamente. Serve so como base para Patient e Doctor.
+
+  ASSOCIACAO
+    Appointment tem um patientId e um doctorId. Isso cria uma ligacao
+    entre as tres classes sem as juntar numa so (que seria muito confuso).
+
+  ENUM
+    Role e AppointmentStatus sao enums — uma forma de dizer que uma
+    variavel so pode ter valores especificos. Assim evito erros como
+    escrever "Medico" em vez de "DOCTOR" e o codigo dar barraca.
+
+  SERIALIZABLE
+    As classes de modelo implementam Serializable para poder guardar e
+    carregar objetos de/para ficheiros .dat.
+
+================================================================================
+  FUNCIONALIDADES DO SISTEMA
+================================================================================
+
+  O que o ADMINISTRADOR pode fazer:
+    - Tudo. Gerir pacientes, medicos, consultas e ver o historico.
+
+  O que a RECEPCIONISTA pode fazer:
+    - Adicionar e editar pacientes
+    - Ver medicos (mas nao gerir)
+    - Marcar, cancelar e reagendar consultas
+    - Ver historico
+
+  O que o MEDICO pode fazer:
+    - Ver pacientes e medicos
+    - Concluir consultas (escrever diagnostico, observacoes, receita)
+    - Ver o historico completo
+
+  Como funciona na pratica:
+    Os botoes que o utilizador nao tem permissao para usar simplesmente
+    desaparecem do ecra. Assim cada pessoa ve uma interface diferente.
+
+================================================================================
+  BASE DE DADOS
+================================================================================
+
+O sistema usa SQLite. A base de dados e um ficheiro chamado "clinic.db"
+que fica na pasta pessoal do utilizador do computador (ex: C:\Users\nome\).
+Nao e preciso instalar nenhum servidor de base de dados.
+
+As tabelas sao criadas automaticamente na primeira vez que o programa abre.
+
+  Tabela patients: id, name, age, sex, phone, address
+  Tabela doctors:  id, name, specialty, phone, schedule
+  Tabela appointments: id, patient_id, doctor_id, date_time, status,
+                       diagnosis, observations, prescription
+
+A tabela appointments usa chaves estrangeiras para ligar aos pacientes
+e medicos (patient_id referencias patients, doctor_id referencias doctors).
+
+================================================================================
+  CREDENCIAIS DE TESTE
+================================================================================
+
+  Tipo de conta    Utilizador    Senha
+  Admin            admin         admin
+  Recepcionista    recep         recep
+  Medico           med           med
+
+Estas contas sao criadas automaticamente na primeira execucao do programa.
+Ficam guardadas num ficheiro "users.dat" na pasta pessoal do utilizador.
+
+================================================================================
+  TECNOLOGIAS USADAS
+================================================================================
+
+  Java 11+      — linguagem principal
+  Java Swing    — interface grafica (inclusa no Java, sem instalar nada extra)
+  SQLite        — base de dados relacional embutida (ficheiro unico, sem servidor)
+  SQLite JDBC   — driver para ligar Java ao SQLite (versao 3.45.0)
+  Maven         — ferramenta de compilacao e gestao de dependencias
+  jpackage      — ferramenta do JDK para criar executaveis nativos
+
+================================================================================
+                              FIM DO RELATORIO
+================================================================================
